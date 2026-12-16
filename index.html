@@ -1,17 +1,17 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Naitik — BCA (AI & ML) student at Manav Rachna International Institute of Research and Studies (MRIIRS). Portfolio showcasing AI systems, security tools, and 3D web engineering."
+      content="Naitik — BCA (AI & ML) student at Manav Rachna International Institute of Research and Studies (MRIIRS). Interactive draggable portfolio showcasing AI systems, security tools, and 3D web builds."
     />
-    <title>Naitik — AI Systems &amp; Web Portfolio</title>
+    <title>Naitik — AI Systems &amp; Interactive Web Portfolio</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Onest:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="./styles.css" />
@@ -22,275 +22,252 @@
     <header class="site-header" id="top">
       <div class="container header-inner">
         <a class="brand" href="#top" aria-label="Naitik portfolio home">
-          <span class="brand-mark" aria-hidden="true"></span>
-          <span class="brand-text">Naitik</span>
-          <span class="brand-tag">BCA · AIML</span>
+          <span class="brand-dot" aria-hidden="true"></span>
+          <span class="brand-name">naitik.</span>
+          <span class="brand-sub">BCA · AIML</span>
         </a>
 
         <nav class="site-nav" aria-label="Primary navigation">
-          <a href="#projects">Projects</a>
+          <a href="#wall">Interactive Wall</a>
+          <a href="#work">Selected Work</a>
           <a href="#about">About</a>
-          <a href="#noxera-engine">Noxera</a>
-          <a href="#linkedin-kit">LinkedIn Bio</a>
-          <a class="nav-cta" href="#contact">Contact</a>
+          <a href="#contact">Hire / Contact</a>
         </nav>
+
+        <div class="header-actions">
+          <button
+            type="button"
+            class="theme-btn"
+            id="theme-toggle"
+            aria-label="Switch color theme"
+            aria-pressed="false"
+          >
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z" />
+            </svg>
+            <span id="theme-label">Dark</span>
+          </button>
+          <a class="nav-pill-cta" href="#contact">Get in touch</a>
+        </div>
       </div>
     </header>
 
     <main id="main-content">
-      <!-- HERO: Claude Editorial Dark + Live 3D Three.js Canvas -->
+      <!-- HERO SECTION -->
       <section class="hero-section" aria-labelledby="hero-title">
         <canvas id="hero-canvas" class="hero-canvas" aria-hidden="true"></canvas>
-        <div class="hero-vignette" aria-hidden="true"></div>
+        <div class="container hero-inner">
+          <div class="status-badge">
+            <span class="live-dot" aria-hidden="true"></span>
+            <span>MRIIRS · BCA (AI &amp; ML) · Open to AI &amp; Web Roles</span>
+          </div>
 
-        <div class="container hero-grid">
-          <div class="hero-copy">
-            <p class="eyebrow">
-              <span class="status-dot" aria-hidden="true"></span>
-              MRIIRS · BCA in Artificial Intelligence &amp; Machine Learning
-            </p>
-            <h1 id="hero-title" class="hero-title">
-              Thoughtful AI systems, built with <em>clarity</em> and real engineering discipline.
-            </h1>
-            <p class="hero-subtitle">
-              Hi, I’m <strong>Naitik</strong>. I build practical machine learning tools, retrieval engines,
-              multi-agent workflows, and interactive 3D web experiences—governed end-to-end by my
-              <strong>NOXERA</strong> workflow.
-            </p>
+          <h1 id="hero-title" class="hero-title">
+            Building practical <em>AI systems</em>, security tools, and spatial web interfaces.
+          </h1>
 
-            <div class="hero-actions">
-              <a class="btn btn-primary" href="#projects">Explore Projects</a>
-              <button type="button" class="btn btn-secondary" id="open-linkedin-btn">
-                View LinkedIn Summary
+          <p class="hero-lead">
+            I’m <strong>Naitik</strong>, an undergraduate student at
+            <strong>Manav Rachna International Institute of Research and Studies (MRIIRS)</strong>.
+            I turn machine learning, RAG, multi-agent orchestration, and static security concepts into
+            working software with clean interfaces.
+          </p>
+
+          <div class="hero-cta-row">
+            <a class="btn btn-primary" href="#wall">Explore Interactive Wall</a>
+            <a class="btn btn-secondary" href="#work">Browse All 9 Projects</a>
+            <a
+              class="btn btn-ghost"
+              href="https://github.com/Naitik77-ai"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              GitHub @Naitik77-ai
+            </a>
+          </div>
+
+          <dl class="facts-strip" id="facts-strip"></dl>
+        </div>
+      </section>
+
+      <!-- SIGNATURE INTERACTIVE DRAGGABLE PROJECT WALL (Inspired by therishithakor.com) -->
+      <section class="wall-section" id="wall" aria-labelledby="wall-heading">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <p class="kicker">Interactive Canvas · Grab &amp; Drag</p>
+              <h2 id="wall-heading" class="section-title">
+                Drag across the project wall, or use the controls.
+              </h2>
+            </div>
+
+            <div class="wall-toolbar" role="group" aria-label="Canvas navigation controls">
+              <button type="button" class="tool-btn" id="pan-left" aria-label="Pan wall left">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
               </button>
+              <button type="button" class="tool-btn" id="pan-up" aria-label="Pan wall up">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 15l-6-6-6 6"/></svg>
+              </button>
+              <button type="button" class="tool-btn" id="pan-down" aria-label="Pan wall down">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+              </button>
+              <button type="button" class="tool-btn" id="pan-right" aria-label="Pan wall right">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+              </button>
+              <button type="button" class="tool-btn tool-btn-text" id="reset-wall">Reset View</button>
+              <span class="mono-hint" id="wall-coords">x: 0 · y: 0</span>
+            </div>
+          </div>
+
+          <div
+            class="wall-viewport"
+            id="wall-viewport"
+            tabindex="0"
+            role="region"
+            aria-label="Draggable project wall. Drag with mouse or touch, or use arrow keys and pan buttons."
+          >
+            <div class="wall-stage" id="wall-stage"></div>
+            <div class="wall-hint-pill" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 9l-3 3 3 3M9 5l3-3 3 3M15 19l-3 3-3-3M19 9l3 3-3 3M2 12h20M12 2v20"/></svg>
+              <span>Grab &amp; drag freely · Click any card to inspect</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SELECTED WORK GRID (Accessible Grid + Category Filtering) -->
+      <section class="work-section" id="work" aria-labelledby="work-heading">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <p class="kicker">Selected Work</p>
+              <h2 id="work-heading" class="section-title">
+                All 8 GitHub repositories &amp; NOXERA.
+              </h2>
+            </div>
+
+            <div class="filter-row" role="group" aria-label="Filter projects by category">
+              <button type="button" class="filter-chip is-active" data-filter="all">All (9)</button>
+              <button type="button" class="filter-chip" data-filter="agentic">Agentic</button>
+              <button type="button" class="filter-chip" data-filter="ai-ml">AI &amp; ML</button>
+              <button type="button" class="filter-chip" data-filter="security">Security</button>
+              <button type="button" class="filter-chip" data-filter="foundations">Foundations</button>
+            </div>
+          </div>
+
+          <div class="work-grid" id="work-grid"></div>
+        </div>
+      </section>
+
+      <!-- ABOUT, CREDENTIALS & LINKEDIN KIT -->
+      <section class="about-section" id="about" aria-labelledby="about-heading">
+        <div class="container about-grid">
+          <div>
+            <p class="kicker">About Me</p>
+            <h2 id="about-heading" class="section-title">
+              Grounded in fundamentals. Focused on shipping real software.
+            </h2>
+            <p class="about-copy">
+              I am pursuing my <strong>BCA in Artificial Intelligence &amp; Machine Learning</strong> at
+              <strong>Manav Rachna International Institute of Research and Studies (MRIIRS)</strong>.
+              Rather than keeping concepts purely theoretical, I test everything I learn by shipping
+              working systems—from zero-dependency RAG search and time-series anomaly detectors to
+              static code analyzers, 3D threat radars, and my multi-agent workflow engine <strong>NOXERA</strong>.
+            </p>
+
+            <div class="pipeline-strip" aria-label="Noxera 5-stage workflow">
+              <p class="kicker" style="margin-top:28px;">Powered by NOXERA Workflow</p>
+              <ol class="pipeline-list" id="pipeline-list"></ol>
+            </div>
+          </div>
+
+          <div class="about-right">
+            <div class="skills-grid" id="skills-grid"></div>
+
+            <div class="linkedin-card">
+              <div class="linkedin-head">
+                <span class="kicker" style="margin:0;">LinkedIn Headline &amp; Bio Kit</span>
+                <button type="button" class="copy-btn" data-copy-target="linkedin-about-text">
+                  Copy Bio
+                </button>
+              </div>
+              <p class="linkedin-headline" id="linkedin-headline-text"></p>
+              <p class="linkedin-about" id="linkedin-about-text"></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTACT / WORK WITH ME SECTION -->
+      <section class="contact-section" id="contact" aria-labelledby="contact-heading">
+        <div class="container contact-grid">
+          <div>
+            <p class="kicker">Work With Me</p>
+            <h2 id="contact-heading" class="section-title">
+              Let’s build something thoughtful together.
+            </h2>
+            <p class="about-copy">
+              Available for AI/ML &amp; web engineering internships, open-source collaborations, and
+              interactive product prototypes.
+            </p>
+            <div class="contact-links">
+              <a class="btn btn-secondary" href="mailto:risabhnegi35@gmail.com">
+                risabhnegi35@gmail.com
+              </a>
+              <button type="button" class="btn btn-ghost copy-btn" data-copy-target="email-plain">
+                Copy Email
+              </button>
+              <span id="email-plain" hidden>risabhnegi35@gmail.com</span>
               <a
                 class="btn btn-ghost"
                 href="https://github.com/Naitik77-ai"
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                GitHub @Naitik77-ai
+                GitHub
               </a>
             </div>
           </div>
 
-          <!-- Claude Max style interactive artifact card -->
-          <aside class="artifact-card" aria-label="Interactive Naitik and Noxera preview">
-            <div class="artifact-top">
-              <span class="artifact-pill">Noxera Live Snapshot</span>
-              <span class="mono-muted" id="webgl-status">3D Engine Active</span>
+          <form class="contact-form" id="contact-form" novalidate>
+            <div class="form-field">
+              <label for="senderName">Your Name</label>
+              <input id="senderName" name="name" type="text" placeholder="Riya Sharma" required />
             </div>
-
-            <div class="prompt-tabs" role="tablist" aria-label="Quick overview tabs">
-              <button
-                type="button"
-                role="tab"
-                class="prompt-tab is-active"
-                aria-selected="true"
-                data-tab="profile"
-              >
-                Who I Am
-              </button>
-              <button
-                type="button"
-                role="tab"
-                class="prompt-tab"
-                aria-selected="false"
-                data-tab="focus"
-              >
-                What I Build
-              </button>
-              <button
-                type="button"
-                role="tab"
-                class="prompt-tab"
-                aria-selected="false"
-                data-tab="noxera"
-              >
-                How Noxera Works
-              </button>
+            <div class="form-field">
+              <label for="senderEmail">Your Email</label>
+              <input id="senderEmail" name="email" type="email" placeholder="riya@company.com" required />
             </div>
-
-            <div class="artifact-body" id="artifact-panel" role="tabpanel" aria-live="polite">
-              <p class="mono-label">&gt; profile.summary</p>
-              <p class="artifact-text">
-                Undergraduate BCA (AI &amp; ML) student at Manav Rachna International Institute of
-                Research and Studies, turning core AI/ML and security concepts into testable,
-                human-friendly software.
-              </p>
-              <dl class="artifact-metrics">
-                <div>
-                  <dt>Public Repos</dt>
-                  <dd>8 on GitHub</dd>
-                </div>
-                <div>
-                  <dt>Focus Areas</dt>
-                  <dd>AI · Security · 3D UI</dd>
-                </div>
-                <div>
-                  <dt>Standards</dt>
-                  <dd>SOLID · WCAG 2.2</dd>
-                </div>
-              </dl>
+            <div class="form-field">
+              <label for="projectScope">Project / Opportunity Scope</label>
+              <select id="projectScope" name="scope">
+                <option value="AI / ML Engineering Internship">AI / ML Engineering Internship</option>
+                <option value="Interactive 3D Website">Interactive 3D Website</option>
+                <option value="AI Agent / RAG Workflow">AI Agent / RAG Workflow</option>
+                <option value="Collaboration">Collaboration</option>
+              </select>
             </div>
-          </aside>
-        </div>
-      </section>
-
-      <!-- PROJECTS BAND -->
-      <section class="projects-section" id="projects" aria-labelledby="projects-heading">
-        <div class="container">
-          <div class="section-header">
-            <div>
-              <p class="section-kicker">Selected Work</p>
-              <h2 id="projects-heading" class="section-title">
-                Projects engineered from idea to verified build.
-              </h2>
+            <div class="form-field">
+              <label for="senderMsg">Message</label>
+              <textarea id="senderMsg" name="message" rows="3" placeholder="Tell me briefly about your project or role..." required></textarea>
             </div>
-
-            <div class="filter-group" role="group" aria-label="Filter projects by category">
-              <button type="button" class="filter-btn is-active" data-filter="all">All (8)</button>
-              <button type="button" class="filter-btn" data-filter="agentic">Agentic</button>
-              <button type="button" class="filter-btn" data-filter="ai-ml">AI &amp; ML</button>
-              <button type="button" class="filter-btn" data-filter="security">Security</button>
-              <button type="button" class="filter-btn" data-filter="foundations">Foundations</button>
-            </div>
-          </div>
-
-          <div class="projects-grid" id="projects-grid"></div>
-        </div>
-      </section>
-
-      <!-- WARM IVORY EDITORIAL ABOUT BAND (Signature Anthropic / Claude contrast) -->
-      <section class="editorial-band" id="about" aria-labelledby="about-heading">
-        <div class="container editorial-grid">
-          <div class="editorial-lead">
-            <p class="section-kicker dark-kicker">Background &amp; Education</p>
-            <h2 id="about-heading" class="editorial-title">
-              Grounded in fundamentals. Driven by building real tools.
-            </h2>
-            <p class="editorial-copy">
-              I am pursuing my <strong>Bachelor of Computer Applications in Artificial Intelligence
-              &amp; Machine Learning (BCA AIML)</strong> at
-              <strong>Manav Rachna International Institute of Research and Studies (MRIIRS)</strong>.
-              Rather than keeping concepts strictly on paper, I test what I learn by shipping
-              working systems—from RAG search pipelines and time-series anomaly detectors to
-              static code scanners and interactive 3D interfaces.
-            </p>
-          </div>
-
-          <div class="skills-panel" aria-label="Technical skills matrix">
-            <div class="edu-card">
-              <span class="mono-label">Education</span>
-              <h3>Manav Rachna International Institute of Research and Studies</h3>
-              <p>BCA — Artificial Intelligence &amp; Machine Learning (Ongoing)</p>
-            </div>
-            <div class="skills-grid" id="skills-grid"></div>
-          </div>
-        </div>
-      </section>
-
-      <!-- NOXERA WORKFLOW BAND -->
-      <section class="noxera-section" id="noxera-engine" aria-labelledby="noxera-heading">
-        <div class="container">
-          <div class="section-header">
-            <div>
-              <p class="section-kicker">Powered by NOXERA</p>
-              <h2 id="noxera-heading" class="section-title">
-                Design. Engineer. Validate. Deploy.
-              </h2>
-            </div>
-            <p class="section-subtitle">
-              Every project in this portfolio follows Noxera’s five-agent quality workflow so design,
-              security, and accessibility are built in from step one.
-            </p>
-          </div>
-
-          <ol class="pipeline-grid" id="pipeline-grid"></ol>
-        </div>
-      </section>
-
-      <!-- LINKEDIN READY-TO-USE KIT -->
-      <section class="linkedin-section" id="linkedin-kit" aria-labelledby="linkedin-heading">
-        <div class="container linkedin-box">
-          <div>
-            <p class="section-kicker">LinkedIn-Ready Profile Copy</p>
-            <h2 id="linkedin-heading" class="section-title">
-              Balanced, honest, and ready to paste.
-            </h2>
-            <p class="section-subtitle">
-              Written specifically around your BCA (AIML) studies at MRIIRS and real GitHub projects
-              without exaggeration.
-            </p>
-          </div>
-
-          <div class="linkedin-cards">
-            <article class="copy-card">
-              <div class="copy-card-head">
-                <span class="mono-label">LinkedIn Headline</span>
-                <button
-                  type="button"
-                  class="copy-btn"
-                  data-copy-target="linkedin-headline-text"
-                >
-                  Copy Headline
-                </button>
-              </div>
-              <p id="linkedin-headline-text" class="copy-content"></p>
-            </article>
-
-            <article class="copy-card">
-              <div class="copy-card-head">
-                <span class="mono-label">LinkedIn About Section</span>
-                <button
-                  type="button"
-                  class="copy-btn"
-                  data-copy-target="linkedin-about-text"
-                >
-                  Copy About
-                </button>
-              </div>
-              <p id="linkedin-about-text" class="copy-content preserve-lines"></p>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <!-- CONTACT SECTION -->
-      <section class="contact-section" id="contact" aria-labelledby="contact-heading">
-        <div class="container contact-inner">
-          <div>
-            <p class="section-kicker">Get in Touch</p>
-            <h2 id="contact-heading" class="section-title">
-              Open to internships, collaborations, and AI/web builds.
-            </h2>
-          </div>
-
-          <div class="contact-actions">
-            <a class="btn btn-primary" href="mailto:risabhnegi35@gmail.com">
-              Email: risabhnegi35@gmail.com
-            </a>
-            <a
-              class="btn btn-secondary"
-              href="https://github.com/Naitik77-ai"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              View GitHub Profile
-            </a>
-          </div>
+            <button type="submit" class="btn btn-primary" style="width:100%;">
+              Compose Email Inquiry
+            </button>
+            <p class="form-status" id="form-status" aria-live="polite"></p>
+          </form>
         </div>
       </section>
     </main>
 
     <footer class="site-footer">
       <div class="container footer-inner">
-        <p>© 2026 Naitik · Built inside NOXERA (C:\Noxera)</p>
-        <p class="mono-muted">Accessible · WCAG 2.2 Baseline · Zero-Bloat Architecture</p>
+        <p>© 2026 Naitik · MRIIRS BCA (AI &amp; ML)</p>
+        <p class="mono-hint">Built with NOXERA · Accessible · WCAG 2.2 AA</p>
       </div>
     </footer>
 
-    <!-- PROJECT DETAIL MODAL -->
+    <!-- CASE STUDY DRAWER / MODAL -->
     <div
       class="modal-backdrop"
       id="project-modal"
@@ -301,14 +278,9 @@
     >
       <div class="modal-dialog">
         <div class="modal-head">
-          <span class="artifact-pill" id="modal-badge">Project</span>
-          <button
-            type="button"
-            class="modal-close"
-            id="modal-close-btn"
-            aria-label="Close project details"
-          >
-            ✕
+          <span class="modal-badge" id="modal-badge">Project</span>
+          <button type="button" class="modal-close" id="modal-close-btn" aria-label="Close project details">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
           </button>
         </div>
         <h3 id="modal-title" class="modal-title"></h3>
@@ -323,7 +295,7 @@
             target="_blank"
             rel="noopener noreferrer"
           >
-            Open Repository
+            Open on GitHub
           </a>
         </div>
       </div>

@@ -1,28 +1,25 @@
 /**
- * Smooth 3D orbital core + particle constellation using Three.js ESM.
- * Falls back gracefully when WebGL is unavailable or reduced motion is enabled.
+ * Subtle Three.js 3D architectural wireframe backdrop for the hero section.
+ * Adapts wireframe accent to Studio Light / Claude Dark theme and respects reduced motion.
  */
 
 const THREE_CDN = "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js";
 
-export async function initHeroScene(canvas, statusEl) {
+export async function initHeroScene(canvas) {
   if (!canvas) return () => {};
-
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   let THREE;
   try {
     THREE = await import(THREE_CDN);
   } catch {
-    if (statusEl) statusEl.textContent = "CSS Fallback Active";
     return () => {};
   }
 
   let renderer;
   try {
-    renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: "high-performance" });
+    renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
   } catch {
-    if (statusEl) statusEl.textContent = "WebGL Unavailable";
     return () => {};
   }
 
@@ -31,91 +28,43 @@ export async function initHeroScene(canvas, statusEl) {
   camera.position.set(0, 0, 6.2);
 
   const group = new THREE.Group();
-  group.position.set(1.35, 0.1, 0);
+  group.position.set(2.1, 0.1, 0);
   scene.add(group);
 
-  // Sculpted orbital wireframe + clay inner core
-  const outerGeo = new THREE.IcosahedronGeometry(1.55, 2);
-  const outerMat = new THREE.MeshBasicMaterial({
+  const wireMat = new THREE.MeshBasicMaterial({
     color: 0xd97757,
     wireframe: true,
     transparent: true,
-    opacity: 0.28
+    opacity: 0.24
   });
-  const outerMesh = new THREE.Mesh(outerGeo, outerMat);
-  group.add(outerMesh);
+  const icosa = new THREE.Mesh(new THREE.IcosahedronGeometry(1.75, 2), wireMat);
+  group.add(icosa);
 
-  const innerGeo = new THREE.OctahedronGeometry(0.82, 1);
-  const innerMat = new THREE.MeshStandardMaterial({
-    color: 0xfaf9f5,
-    emissive: 0xd97757,
-    emissiveIntensity: 0.35,
-    roughness: 0.25,
-    metalness: 0.65,
-    wireframe: false
-  });
-  const innerMesh = new THREE.Mesh(innerGeo, innerMat);
-  group.add(innerMesh);
-
-  // Orbital rings
-  const ringGeo = new THREE.TorusGeometry(2.15, 0.012, 12, 96);
   const ringMat = new THREE.MeshBasicMaterial({
-    color: 0xeb9d82,
+    color: 0xc85d3b,
     transparent: true,
-    opacity: 0.35
+    opacity: 0.22
   });
-  const ringA = new THREE.Mesh(ringGeo, ringMat);
-  ringA.rotation.set(1.1, 0.35, 0);
-  group.add(ringA);
-
-  // Particle field
-  const count = 240;
-  const positions = new Float32Array(count * 3);
-  for (let i = 0; i < count; i += 1) {
-    const r = 2.4 + Math.random() * 2.8;
-    const theta = Math.random() * Math.PI * 2;
-    const phi = Math.acos(2 * Math.random() - 1);
-    positions[i * 3] = r * Math.sin(phi) * Math.cos(theta);
-    positions[i * 3 + 1] = r * Math.sin(phi) * Math.sin(theta);
-    positions[i * 3 + 2] = r * Math.cos(phi);
-  }
-  const starGeo = new THREE.BufferGeometry();
-  starGeo.setAttribute("position", new THREE.BufferAttribute(positions, 3));
-  const starMat = new THREE.PointsMaterial({
-    color: 0xfaf9f5,
-    size: 0.028,
-    transparent: true,
-    opacity: 0.55
-  });
-  const stars = new THREE.Points(starGeo, starMat);
-  group.add(stars);
-
-  const keyLight = new THREE.DirectionalLight(0xfaf9f5, 2.2);
-  keyLight.position.set(4, 5, 5);
-  scene.add(keyLight);
-
-  const warmLight = new THREE.PointLight(0xd97757, 4, 15);
-  warmLight.position.set(-2, -1, 3);
-  scene.add(warmLight);
+  const ring = new THREE.Mesh(new THREE.TorusGeometry(2.35, 0.014, 12, 96), ringMat);
+  ring.rotation.set(1.05, 0.3, 0);
+  group.add(ring);
 
   const resize = () => {
-    const width = canvas.clientWidth || window.innerWidth;
-    const height = canvas.clientHeight || window.innerHeight;
+    const w = canvas.clientWidth || window.innerWidth;
+    const h = canvas.clientHeight || 520;
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-    renderer.setSize(width, height, false);
-    camera.aspect = width / height;
+    renderer.setSize(w, h, false);
+    camera.aspect = w / h;
     camera.updateProjectionMatrix();
-    group.position.x = width < 980 ? 0 : 1.35;
+    group.position.x = w < 900 ? 0.9 : 2.1;
   };
   resize();
 
   let targetX = 0;
   let targetY = 0;
-  const onPointerMove = (event) => {
-    const nx = (event.clientX / window.innerWidth) * 2 - 1;
-    const ny = (event.clientY / window.innerHeight) * 2 - 1;
-    targetX = nx * 0.35;
-    targetY = ny * 0.25;
+  const onPointerMove = (e) => {
+    targetX = ((e.clientX / window.innerWidth) * 2 - 1) * 0.28;
+    targetY = ((e.clientY / window.innerHeight) * 2 - 1) * 0.2;
   };
 
   window.addEventListener("resize", resize);
@@ -123,32 +72,21 @@ export async function initHeroScene(canvas, statusEl) {
     window.addEventListener("pointermove", onPointerMove, { passive: true });
   }
 
-  if (statusEl) {
-    statusEl.textContent = reducedMotion ? "Reduced Motion Mode" : "60fps Three.js Active";
-  }
-
   let rafId = 0;
-  const renderFrame = () => {
+  const tick = () => {
     if (!reducedMotion) {
-      outerMesh.rotation.y += 0.0022;
-      outerMesh.rotation.x += 0.0011;
-      innerMesh.rotation.y -= 0.004;
-      ringA.rotation.z += 0.0018;
-      stars.rotation.y += 0.0007;
-
+      icosa.rotation.y += 0.0018;
+      icosa.rotation.x += 0.0009;
+      ring.rotation.z += 0.0014;
       group.rotation.y += (targetX - group.rotation.y) * 0.04;
       group.rotation.x += (targetY - group.rotation.x) * 0.04;
-      const scrollRatio = Math.min(window.scrollY / 600, 1);
-      group.position.y = 0.1 - scrollRatio * 0.55;
     }
-
     renderer.render(scene, camera);
     if (!reducedMotion) {
-      rafId = window.requestAnimationFrame(renderFrame);
+      rafId = window.requestAnimationFrame(tick);
     }
   };
-
-  renderFrame();
+  tick();
 
   return () => {
     window.cancelAnimationFrame(rafId);
